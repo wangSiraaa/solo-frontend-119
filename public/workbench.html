@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>长卷工作台</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="wb">
+  <div class="wb-bar">
+    <a href="/" style="color:var(--dim);text-decoration:none">← 名录</a>
+    <span class="title" id="wb-title">长卷工作台</span>
+    <span class="metric">倍率 <b id="m-zoom">–</b></span>
+    <span class="metric">层级 <b id="m-level">–</b></span>
+    <span class="metric">帧时 p95 <b id="m-frame">–</b></span>
+    <span class="metric">图块池 <b id="m-pool">–</b></span>
+    <span class="metric">在途 <b id="m-flight">–</b></span>
+    <span class="metric">已作废 <b id="m-abort">–</b></span>
+    <button id="btn-mode-pan" class="active">漫游</button>
+    <button id="btn-mode-draw">叠绘病害</button>
+    <button id="btn-history">病害回溯</button>
+    <button id="btn-submit">送审立项</button>
+    <span class="metric" id="m-renderer"></span>
+  </div>
+  <div class="wb-main" id="wb-main">
+    <canvas id="stage"></canvas>
+    <div class="hist-banner" id="hist-banner"></div>
+    <div class="wb-side" id="wb-side">
+      <header id="side-title">病害修订层</header>
+      <div class="rev-list" id="rev-list"></div>
+    </div>
+    <div class="type-picker" id="type-picker"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<script src="/js/workbench.js" defer></script>
+</body>
+</html>

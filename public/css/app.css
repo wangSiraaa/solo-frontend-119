@@ -1,0 +1,91 @@
+:root {
+  --bg: #171310;
+  --panel: #241e18;
+  --line: #3a3026;
+  --ink: #e8dcc8;
+  --dim: #a89880;
+  --accent: #c8873a;
+  --danger: #c05a4a;
+  --ok: #7ba05b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 14px/1.6 "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+}
+.topbar { padding: 28px 40px 12px; border-bottom: 1px solid var(--line); }
+.topbar h1 { font-size: 22px; letter-spacing: 2px; }
+.topbar .sub { color: var(--dim); margin-top: 4px; }
+.foot { padding: 18px 40px; color: var(--dim); font-size: 12px; }
+
+.cave-list { display: grid; gap: 16px; padding: 28px 40px; max-width: 880px; }
+.cave-list .loading { color: var(--dim); }
+.cave-card {
+  display: grid; gap: 4px; padding: 18px 22px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.cave-card:hover { border-color: var(--accent); transform: translateX(4px); }
+.cave-name { font-size: 17px; }
+.cave-meta { color: var(--dim); font-size: 12.5px; }
+.cave-cta { color: var(--accent); font-size: 13px; margin-top: 4px; }
+
+/* ---------- 工作台 ---------- */
+.wb { display: grid; grid-template-rows: 44px 1fr; height: 100vh; overflow: hidden; }
+.wb-bar {
+  display: flex; align-items: center; gap: 14px; padding: 0 14px;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  font-size: 13px; white-space: nowrap; overflow-x: auto;
+}
+.wb-bar .title { font-size: 14px; color: var(--accent); }
+.wb-bar .metric { color: var(--dim); font-variant-numeric: tabular-nums; }
+.wb-bar .metric b { color: var(--ink); font-weight: normal; }
+.wb-bar button {
+  background: #33291f; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 5px; padding: 4px 12px; cursor: pointer; font-size: 12.5px;
+}
+.wb-bar button:hover { border-color: var(--accent); }
+.wb-bar button.active { background: var(--accent); color: #1a140e; border-color: var(--accent); }
+.wb-main { position: relative; overflow: hidden; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#stage.panning { cursor: grabbing; }
+#stage.annotating { cursor: crosshair; }
+
+.wb-side {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 300px;
+  background: rgba(30, 24, 18, .96); border-left: 1px solid var(--line);
+  display: none; flex-direction: column; font-size: 13px;
+}
+.wb-side.open { display: flex; }
+.wb-side header { padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--accent); }
+.wb-side .rev-list, .wb-side .ann-list { overflow-y: auto; flex: 1; padding: 8px; }
+.rev-item {
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  margin-bottom: 8px; cursor: pointer;
+}
+.rev-item:hover { border-color: var(--accent); }
+.rev-item.current { border-color: var(--ok); }
+.rev-item.viewing { background: #3a2c1c; border-color: var(--accent); }
+.rev-item .cnt { color: var(--dim); font-size: 12px; }
+.ann-item { padding: 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ann-item:hover { background: #2e261d; }
+.ann-item .t { color: var(--accent); }
+.hist-banner {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  background: rgba(200, 135, 58, .92); color: #1a140e; padding: 5px 18px;
+  border-radius: 20px; font-size: 13px; display: none; z-index: 5;
+}
+.hist-banner.show { display: block; }
+.toast {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(36, 30, 24, .95); border: 1px solid var(--accent);
+  padding: 8px 20px; border-radius: 6px; font-size: 13px; display: none; z-index: 6;
+}
+.toast.show { display: block; }
+.type-picker {
+  position: absolute; display: none; z-index: 7; background: var(--panel);
+  border: 1px solid var(--accent); border-radius: 6px; padding: 10px; gap: 6px;
+}
+.type-picker.open { display: grid; }
+.type-picker button { margin: 2px; padding: 4px 10px; font-size: 12px; }

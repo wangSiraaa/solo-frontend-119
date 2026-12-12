@@ -1,0 +1,15 @@
+{
+  "name": "mogao-scroll-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "莫高窟壁画长卷无级漫游审阅前端 + 修复立项后端（纯 Node 标准库，零运行时依赖）",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/index.js --seed-only",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

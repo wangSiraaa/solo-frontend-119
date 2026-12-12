@@ -1,0 +1,9 @@
+# 工程目录只放源码。构建包、依赖目录、运行缓存一律不得入内。
+node_modules/
+dist/
+build/
+.cache/
+*.log
+.DS_Store
+coverage/
+tmp/
